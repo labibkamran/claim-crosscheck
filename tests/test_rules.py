@@ -4,7 +4,8 @@ import pytest
 from helpers import change, hand_facts, without
 
 from claim_crosscheck.models import Fact
-from claim_crosscheck.rules import INVOICE, check, parse_cents, parse_date
+from claim_crosscheck.rules import INVOICE, check
+from claim_crosscheck.values import parse_cents, parse_date
 
 CLEAN = hand_facts("b")
 
