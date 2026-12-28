@@ -1,0 +1,11 @@
+SAMPLE DATA - invented for a software demo
+HOMEOWNER CLAIM FORM
+Claim number: SAMPLE-C-001
+Policy number: SAMPLE-POL-1003
+Policyholder: Marta Quill
+Property: 27 Fernbank Road, Sampleton
+Type of loss: Burst heating pipe
+Rooms reported damaged: Kitchen
+Date of loss: April 7, 2026
+Reported on: April 8, 2026
+What happened: A heating pipe in the kitchen wall burst overnight.

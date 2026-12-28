@@ -1,0 +1,14 @@
+{
+  "claim": "a",
+  "title": "Burst pipe in the kitchen",
+  "note": "Seven problems were planted in this claim.",
+  "planted": [
+    {"id": "A1", "rule": "photo_before_loss", "note": "The photo is dated two days before the leak.", "sources": [{"document": "photo_details.txt", "lines": [4]}, {"document": "claim_form.txt", "lines": [9]}]},
+    {"id": "A2", "rule": "total_mismatch", "note": "The invoice total is $500 more than its lines.", "sources": [{"document": "contractor_invoice.txt", "lines": [6, 7, 8, 9]}, {"document": "contractor_invoice.txt", "lines": [10]}]},
+    {"id": "A3", "rule": "scope_mismatch", "note": "The invoice bills two rooms the estimate does not cover.", "sources": [{"document": "repair_estimate.txt", "lines": [5]}, {"document": "contractor_invoice.txt", "lines": [8, 9]}]},
+    {"id": "A4", "rule": "invoice_before_approval", "note": "The invoice is dated two days before the estimate was approved.", "sources": [{"document": "contractor_invoice.txt", "lines": [5]}, {"document": "repair_estimate.txt", "lines": [10]}]},
+    {"id": "A5", "rule": "licence_mismatch", "note": "The licence numbers differ by one digit.", "sources": [{"document": "repair_estimate.txt", "lines": [4]}, {"document": "contractor_invoice.txt", "lines": [4]}]},
+    {"id": "A6", "rule": "loss_outside_policy", "note": "The leak happened one day before cover started.", "sources": [{"document": "policy_page.txt", "lines": [5]}, {"document": "claim_form.txt", "lines": [9]}]},
+    {"id": "A7", "rule": null, "note": "The estimate says standard fittings and the invoice says premium fittings. No rule compares wording.", "sources": [{"document": "repair_estimate.txt", "lines": [6]}, {"document": "contractor_invoice.txt", "lines": [6]}]}
+  ]
+}

@@ -1,0 +1,7 @@
+SAMPLE DATA - invented for a software demo
+HOMEOWNER POLICY PAGE
+Policy number: SAMPLE-POL-1002
+Policyholder: Ravi Ellison
+Cover starts on: September 1, 2025
+Cover ends on: August 31, 2026
+Covered cause: sudden and accidental water damage

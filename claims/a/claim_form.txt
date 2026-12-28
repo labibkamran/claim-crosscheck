@@ -1,0 +1,11 @@
+SAMPLE DATA - invented for a software demo
+HOMEOWNER CLAIM FORM
+Claim number: SAMPLE-A-001
+Policy number: SAMPLE-POL-1001
+Policyholder: Dana Whitlock
+Property: 14 Larkspur Lane, Sampleton
+Type of loss: Burst pipe
+Rooms reported damaged: Kitchen
+Date of loss: March 14, 2026
+Reported on: March 14, 2026
+What happened: The pipe under the kitchen sink burst and water covered the kitchen floor.

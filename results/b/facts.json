@@ -1,0 +1,106 @@
+{
+  "claim": "b",
+  "model": "claude-sonnet-5-6",
+  "read_on": "2026-12-29",
+  "facts": [
+    {
+      "field": "date_of_loss",
+      "value": "February 3, 2026",
+      "document": "claim_form.txt",
+      "line": 9,
+      "quote": "Date of loss: February 3, 2026"
+    },
+    {
+      "field": "photo_date",
+      "value": "2026-02-03",
+      "document": "photo_details.txt",
+      "line": 4,
+      "quote": "Taken on: 2026-02-03 18:20"
+    },
+    {
+      "field": "contractor_licence",
+      "value": "SX-305518",
+      "document": "repair_estimate.txt",
+      "line": 4,
+      "quote": "Contractor licence: SX-305518"
+    },
+    {
+      "field": "covered_room",
+      "value": "Utility room",
+      "document": "repair_estimate.txt",
+      "line": 5,
+      "quote": "Rooms covered: Utility room"
+    },
+    {
+      "field": "approval_date",
+      "value": "February 5, 2026",
+      "document": "repair_estimate.txt",
+      "line": 10,
+      "quote": "Estimate approved on: February 5, 2026"
+    },
+    {
+      "field": "contractor_licence",
+      "value": "SX-305518",
+      "document": "contractor_invoice.txt",
+      "line": 4,
+      "quote": "Contractor licence: SX-305518"
+    },
+    {
+      "field": "invoice_date",
+      "value": "February 10, 2026",
+      "document": "contractor_invoice.txt",
+      "line": 5,
+      "quote": "Invoice date: February 10, 2026"
+    },
+    {
+      "field": "billed_room",
+      "value": "Utility room",
+      "document": "contractor_invoice.txt",
+      "line": 6,
+      "quote": "Utility room: replace hose and shut-off valve, $320.00"
+    },
+    {
+      "field": "line_amount",
+      "value": "$320.00",
+      "document": "contractor_invoice.txt",
+      "line": 6,
+      "quote": "Utility room: replace hose and shut-off valve, $320.00"
+    },
+    {
+      "field": "billed_room",
+      "value": "Utility room",
+      "document": "contractor_invoice.txt",
+      "line": 7,
+      "quote": "Utility room: replace damaged flooring, $1,280.00"
+    },
+    {
+      "field": "line_amount",
+      "value": "$1,280.00",
+      "document": "contractor_invoice.txt",
+      "line": 7,
+      "quote": "Utility room: replace damaged flooring, $1,280.00"
+    },
+    {
+      "field": "invoice_total",
+      "value": "$1,600.00",
+      "document": "contractor_invoice.txt",
+      "line": 8,
+      "quote": "Invoice total: $1,600.00"
+    },
+    {
+      "field": "cover_start",
+      "value": "September 1, 2025",
+      "document": "policy_page.txt",
+      "line": 5,
+      "quote": "Cover starts on: September 1, 2025"
+    },
+    {
+      "field": "cover_end",
+      "value": "August 31, 2026",
+      "document": "policy_page.txt",
+      "line": 6,
+      "quote": "Cover ends on: August 31, 2026"
+    }
+  ],
+  "dropped": []
+}

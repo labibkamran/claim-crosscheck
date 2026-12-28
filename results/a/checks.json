@@ -1,0 +1,119 @@
+{
+  "claim": "a",
+  "flags": [
+    {
+      "rule": "photo_before_loss",
+      "reason": "The photo is dated 2 days before the damage reported on the claim form.",
+      "sources": [
+        {
+          "document": "photo_details.txt",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "document": "claim_form.txt",
+          "lines": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "total_mismatch",
+      "reason": "The lines add up to $4,150.00, but the total says $4,650.00.",
+      "sources": [
+        {
+          "document": "contractor_invoice.txt",
+          "lines": [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "document": "contractor_invoice.txt",
+          "lines": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "scope_mismatch",
+      "reason": "The invoice bills Hallway and Bathroom. The estimate and its signed change orders do not cover them.",
+      "sources": [
+        {
+          "document": "repair_estimate.txt",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "document": "contractor_invoice.txt",
+          "lines": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "invoice_before_approval",
+      "reason": "The invoice is dated 2 days before the estimate was approved.",
+      "sources": [
+        {
+          "document": "contractor_invoice.txt",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "document": "repair_estimate.txt",
+          "lines": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "licence_mismatch",
+      "reason": "The estimate gives SX-482917 and the invoice gives SX-482977.",
+      "sources": [
+        {
+          "document": "repair_estimate.txt",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "document": "contractor_invoice.txt",
+          "lines": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "loss_outside_policy",
+      "reason": "The damage happened 1 day before cover started.",
+      "sources": [
+        {
+          "document": "policy_page.txt",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "document": "claim_form.txt",
+          "lines": [
+            9
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": [],
+  "not_checked": []
+}
