@@ -14,8 +14,8 @@
     "total_mismatch": "Invoice total does not add up",
     "scope_mismatch": "Rooms billed but not estimated",
     "invoice_before_approval": "Invoice dated before approval",
-    "licence_mismatch": "Licence numbers differ",
-    "loss_outside_policy": "Damage outside the cover dates"
+    "license_mismatch": "License numbers differ",
+    "loss_outside_policy": "Damage outside the coverage dates"
   },
   "claims": [
     {
@@ -59,7 +59,7 @@
             "SAMPLE DATA - invented for a software demo",
             "REPAIR ESTIMATE",
             "Contractor: Sample Pipe and Repair Co.",
-            "Contractor licence: SX-482917",
+            "Contractor license: SX-482917",
             "Rooms covered: Kitchen",
             "Kitchen: replace burst pipe section with standard fittings, $1,450.00",
             "Kitchen: dry out floor and rebuild sink cabinet, $1,100.00",
@@ -75,7 +75,7 @@
             "SAMPLE DATA - invented for a software demo",
             "CONTRACTOR INVOICE",
             "Contractor: Sample Pipe and Repair Co.",
-            "Contractor licence: SX-482977",
+            "Contractor license: SX-482977",
             "Invoice date: March 16, 2026",
             "Kitchen: replace burst pipe section with premium fittings, $1,450.00",
             "Kitchen: dry out floor and rebuild sink cabinet, $1,100.00",
@@ -92,8 +92,8 @@
             "HOMEOWNER POLICY PAGE",
             "Policy number: SAMPLE-POL-1001",
             "Policyholder: Dana Whitlock",
-            "Cover starts on: March 15, 2026",
-            "Cover ends on: March 14, 2027",
+            "Coverage starts on: March 15, 2026",
+            "Coverage ends on: March 14, 2027",
             "Covered cause: sudden and accidental water damage"
           ]
         }
@@ -176,7 +176,7 @@
           ]
         },
         {
-          "rule": "licence_mismatch",
+          "rule": "license_mismatch",
           "reason": "The estimate gives SX-482917 and the invoice gives SX-482977.",
           "sources": [
             {
@@ -195,7 +195,7 @@
         },
         {
           "rule": "loss_outside_policy",
-          "reason": "The damage happened 1 day before cover started.",
+          "reason": "The damage happened 1 day before coverage started.",
           "sources": [
             {
               "document": "policy_page.txt",
@@ -277,7 +277,7 @@
             "SAMPLE DATA - invented for a software demo",
             "REPAIR ESTIMATE",
             "Contractor: Demo Home Repairs",
-            "Contractor licence: SX-305518",
+            "Contractor license: SX-305518",
             "Rooms covered: Utility room",
             "Utility room: replace hose and shut-off valve, $320.00",
             "Utility room: replace damaged flooring, $1,280.00",
@@ -293,7 +293,7 @@
             "SAMPLE DATA - invented for a software demo",
             "CONTRACTOR INVOICE",
             "Contractor: Demo Home Repairs",
-            "Contractor licence: SX-305518",
+            "Contractor license: SX-305518",
             "Invoice date: February 10, 2026",
             "Utility room: replace hose and shut-off valve, $320.00",
             "Utility room: replace damaged flooring, $1,280.00",
@@ -308,8 +308,8 @@
             "HOMEOWNER POLICY PAGE",
             "Policy number: SAMPLE-POL-1002",
             "Policyholder: Ravi Ellison",
-            "Cover starts on: September 1, 2025",
-            "Cover ends on: August 31, 2026",
+            "Coverage starts on: September 1, 2025",
+            "Coverage ends on: August 31, 2026",
             "Covered cause: sudden and accidental water damage"
           ]
         }
@@ -320,7 +320,7 @@
         "total_mismatch",
         "scope_mismatch",
         "invoice_before_approval",
-        "licence_mismatch",
+        "license_mismatch",
         "loss_outside_policy"
       ],
       "not_checked": [],
@@ -357,7 +357,7 @@
             "File: kitchen_wall_01.jpg",
             "Taken on: 2026-04-07 07:15",
             "Camera: Sample Phone 5",
-            "Caption: Wet kitchen wall and hallway skirting"
+            "Caption: Wet kitchen wall and hallway baseboard"
           ]
         },
         {
@@ -367,7 +367,7 @@
             "SAMPLE DATA - invented for a software demo",
             "REPAIR ESTIMATE",
             "Contractor: Placeholder Plumbing",
-            "Contractor licence: SX-771204",
+            "Contractor license: SX-771204",
             "Rooms covered: Kitchen",
             "Kitchen: replace heating pipe section, $1,300.00",
             "Kitchen: replaster and paint wall, $1,000.00",
@@ -383,11 +383,11 @@
             "SAMPLE DATA - invented for a software demo",
             "CONTRACTOR INVOICE",
             "Contractor: Placeholder Plumbing",
-            "Contractor licence: SX 771204",
+            "Contractor license: SX 771204",
             "Invoice date: 14 April 2026",
             "Kitchen: replace heating pipe section, $1,300.00",
             "Kitchen: replaster and paint wall, $1,000.00",
-            "Hallway: replace skirting board, $180.00",
+            "Hallway: replace baseboard, $180.00",
             "Invoice total: $2,480.00"
           ]
         },
@@ -399,8 +399,8 @@
             "HOMEOWNER POLICY PAGE",
             "Policy number: SAMPLE-POL-1003",
             "Policyholder: Marta Quill",
-            "Cover starts on: January 1, 2026",
-            "Cover ends on: December 31, 2026",
+            "Coverage starts on: January 1, 2026",
+            "Coverage ends on: December 31, 2026",
             "Covered cause: sudden and accidental water damage"
           ]
         }
@@ -411,7 +411,7 @@
         "total_mismatch",
         "scope_mismatch",
         "invoice_before_approval",
-        "licence_mismatch",
+        "license_mismatch",
         "loss_outside_policy"
       ],
       "not_checked": [],
