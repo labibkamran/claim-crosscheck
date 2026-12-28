@@ -23,7 +23,7 @@ def test_claim_a_reasons_use_the_exact_wording():
         "The invoice bills Hallway and Bathroom. The estimate and its signed change orders do not cover them.",
         "The invoice is dated 2 days before the estimate was approved.",
         "The estimate gives SX-482917 and the invoice gives SX-482977.",
-        "The damage happened 1 day before cover started.",
+        "The damage happened 1 day before coverage started.",
     ]
 
 

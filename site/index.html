@@ -7,6 +7,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light">
 <title>Claim crosscheck: find what doesn't add up in a claim file</title>
+<meta name="description" content="Five documents from an invented insurance claim, and the exact lines where they contradict each other.">
+<meta property="og:title" content="Claim crosscheck: find what doesn't add up in a claim file">
+<meta property="og:description" content="Five documents from an invented insurance claim, and the exact lines where they contradict each other.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://labibkamran.github.io/claim-crosscheck/">
+<meta property="og:image" content="https://labibkamran.github.io/claim-crosscheck/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Crect x='2' y='6' width='12' height='4' fill='%23FFE45C'/%3E%3C/svg%3E">
 <style>
 :root { --desk: #DDE3E6; --paper: #FFFFFF; --ink: #17212B; --muted: #46545F; --mark: #FFE45C; --mark-edge: #8A6D00; --action: #0B5A6B; --miss: #8A3B12; --line: #6B7A85; color-scheme: light; }
@@ -30,7 +37,7 @@ a { color: var(--action); }
 button { font: inherit; color: inherit; min-height: 44px; cursor: pointer; border-radius: 6px; transition: background-color 120ms, color 120ms; }
 .toggle { background: var(--paper); border: 1px solid var(--line); padding: 8px 16px; }
 .toggle[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #FFFFFF; }
-.toggle b { font-weight: 650; margin-right: 8px; }
+.toggle b { font-weight: 650; margin-right: 4px; }
 .switch, .choice { display: flex; flex-wrap: wrap; gap: 8px; }
 .claim-note { margin: 12px 0 24px; }
 .review { display: grid; gap: 24px; }
@@ -39,12 +46,13 @@ button { font: inherit; color: inherit; min-height: 44px; cursor: pointer; borde
 .item:hover .title { text-decoration: underline; }
 .item[aria-current="true"] { background: var(--paper); border-left-color: var(--action); }
 .title { font-weight: 650; }
-.state { color: var(--muted); margin-left: 8px; }
+.state { color: var(--muted); margin-left: 4px; }
 .miss { color: var(--miss); }
 .plain { margin: 0 0 24px; padding-left: 24px; }
 .reason { margin-bottom: 16px; max-width: 68ch; }
 .choice { margin-bottom: 24px; }
 .docs { display: grid; gap: 16px; }
+.back { margin-top: 16px; }
 .doc { position: relative; max-height: 420px; overflow: auto; background: var(--paper); border-radius: 2px; box-shadow: 0 1px 2px rgb(23 33 43 / .18); font: 400 14px/1.5 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; padding-bottom: 8px; }
 .doc h3 { font-family: system-ui, "Segoe UI", Roboto, sans-serif; padding: 12px 16px 8px; }
 .ln { display: flex; gap: 12px; padding: 0 16px 0 12px; border-left: 4px solid transparent; background: none; color: inherit; }
@@ -58,6 +66,7 @@ details .docs { margin-top: 12px; }
 footer { margin-top: 24px; color: var(--muted); }
 @media (min-width: 900px) {
   .wrap { padding: 40px 24px; }
+  .back { display: none; }
   .review { grid-template-columns: 320px minmax(0, 1fr); }
   .review.clean { grid-template-columns: minmax(0, 1fr); }
   .docs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -84,8 +93,8 @@ footer { margin-top: 24px; color: var(--muted); }
     <div class="review" id="review">
       <div>
         <div id="clean" hidden>
-          <h2>No contradictions found.</h2>
-          <p>Checked:</p>
+          <h2 id="clean-heading"></h2>
+          <p id="passed-label">Checked for these problems and found none:</p>
           <ul class="plain" id="passed"></ul>
         </div>
         <h2 id="flags-heading"></h2>
@@ -106,6 +115,7 @@ footer { margin-top: 24px; color: var(--muted); }
         </div>
         <p class="miss reason" id="missed-label">Missed by the tool.</p>
         <div class="docs" id="sources"></div>
+        <button type="button" class="toggle back" id="back">Back to the list</button>
       </section>
     </div>
     <details id="all-documents">
@@ -139,7 +149,7 @@ function make(tag, text, className) {
 
 function longDate(iso) {
   const [year, month, day] = iso.split("-").map(Number);
-  return month ? `${day} ${MONTHS[month - 1]} ${year}` : iso;
+  return month ? `${MONTHS[month - 1]} ${day}, ${year}` : iso;
 }
 
 function label(name) {
@@ -231,6 +241,12 @@ function select(entry, byVisitor) {
   }
 }
 
+function cleanHeading(item) {
+  if (item.passed.length === 0) return "Nothing could be checked.";
+  if (item.not_checked.length > 0) return "No contradictions found in the checks that ran.";
+  return "No contradictions found.";
+}
+
 function listItems(listId, items, kind) {
   const list = $(listId);
   list.replaceChildren();
@@ -238,7 +254,7 @@ function listItems(listId, items, kind) {
     const button = make("button", undefined, "item");
     button.type = "button";
     const state = make("span", kind === "missed" ? "Missed" : "", kind === "missed" ? "state miss" : "state");
-    button.append(make("span", kind === "flag" ? data.titles[item.rule] : item.title, "title"), state);
+    button.append(make("span", kind === "flag" ? data.titles[item.rule] : item.title, "title"), " ", state);
     const entry = { item, kind, button, state };
     button.addEventListener("click", () => select(entry, true));
     entries.push(entry);
@@ -260,6 +276,9 @@ function showClaim(next) {
   listItems("missed", next.missed, "missed");
   $("missed-heading").hidden = next.missed.length === 0;
   $("clean").hidden = count > 0;
+  $("clean-heading").textContent = cleanHeading(next);
+  $("passed-label").hidden = next.passed.length === 0;
+  $("passed").hidden = next.passed.length === 0;
   $("passed").replaceChildren(...next.passed.map((rule) => make("li", data.titles[rule])));
   const skipped = [...new Set(next.not_checked.flatMap((item) => item.missing.map(notCheckedText)))];
   $("not-checked").replaceChildren(...skipped.map((text) => {
@@ -283,12 +302,12 @@ function start(loaded) {
     row.append(make("dt", name), make("dd", String(value)));
     return row;
   }));
-  $("about").textContent = `All names, documents and numbers here are invented. An AI model read each document once on ${longDate(data.read_on)}, and plain code compared the facts. The results are saved, so nothing runs while you read. The tool compares dates, totals, rooms, licence numbers and cover. It does not detect edited photos, compare prices with the estimate or compare wording.`;
+  $("about").textContent = `All names, documents and numbers here are invented. An AI model read each document once on ${longDate(data.read_on)}, and plain code compared the facts. The results are saved, so nothing runs while you read. The tool compares dates, totals, rooms, license numbers and coverage. It does not detect edited photos, compare prices with the estimate or compare wording. Confirm and Dismiss only show how a review would work, and nothing you choose is saved.`;
   for (const item of data.claims) {
     const button = make("button", undefined, "toggle");
     button.type = "button";
     button.dataset.claim = item.claim;
-    button.append(make("b", item.claim.toUpperCase()), SHORT[item.claim] || item.title);
+    button.append(make("b", item.claim.toUpperCase()), ` ${SHORT[item.claim] || item.title}`);
     button.addEventListener("click", () => showClaim(item));
     $("claims").append(button);
   }
@@ -300,6 +319,10 @@ function start(loaded) {
       refresh();
     });
   }
+  $("back").addEventListener("click", () => {
+    current.button.scrollIntoView({ block: "center" });
+    current.button.focus({ preventScroll: true });
+  });
   $("status").hidden = true;
   $("app").hidden = false;
   showClaim(data.claims[0]);

@@ -1,4 +1,4 @@
-"""Reads dates, money, licence numbers and rooms from fact values, and writes them back for reasons."""
+"""Reads dates, money, license numbers and rooms from fact values, and writes them back for reasons."""
 
 import re
 from datetime import datetime
@@ -32,7 +32,7 @@ def parse_cents(value):
     return int(Decimal(text.replace("$", "").replace(",", "")) * 100)
 
 
-def licence_key(value):
+def license_key(value):
     """Keep only uppercase letters and digits, so SX 771204 equals SX-771204."""
     return re.sub(r"[^A-Z0-9]", "", value.upper())
 

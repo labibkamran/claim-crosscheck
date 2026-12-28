@@ -78,7 +78,7 @@
       ]
     },
     {
-      "rule": "licence_mismatch",
+      "rule": "license_mismatch",
       "reason": "The estimate gives SX-482917 and the invoice gives SX-482977.",
       "sources": [
         {
@@ -97,7 +97,7 @@
     },
     {
       "rule": "loss_outside_policy",
-      "reason": "The damage happened 1 day before cover started.",
+      "reason": "The damage happened 1 day before coverage started.",
       "sources": [
         {
           "document": "policy_page.txt",
