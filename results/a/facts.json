@@ -1,0 +1,134 @@
+{
+  "claim": "a",
+  "model": "claude-sonnet-5-6",
+  "read_on": "2026-12-29",
+  "facts": [
+    {
+      "field": "date_of_loss",
+      "value": "March 14, 2026",
+      "document": "claim_form.txt",
+      "line": 9,
+      "quote": "Date of loss: March 14, 2026"
+    },
+    {
+      "field": "photo_date",
+      "value": "2026-03-12",
+      "document": "photo_details.txt",
+      "line": 4,
+      "quote": "Taken on: 2026-03-12 08:41"
+    },
+    {
+      "field": "contractor_licence",
+      "value": "SX-482917",
+      "document": "repair_estimate.txt",
+      "line": 4,
+      "quote": "Contractor licence: SX-482917"
+    },
+    {
+      "field": "covered_room",
+      "value": "Kitchen",
+      "document": "repair_estimate.txt",
+      "line": 5,
+      "quote": "Rooms covered: Kitchen"
+    },
+    {
+      "field": "approval_date",
+      "value": "March 18, 2026",
+      "document": "repair_estimate.txt",
+      "line": 10,
+      "quote": "Estimate approved on: March 18, 2026"
+    },
+    {
+      "field": "contractor_licence",
+      "value": "SX-482977",
+      "document": "contractor_invoice.txt",
+      "line": 4,
+      "quote": "Contractor licence: SX-482977"
+    },
+    {
+      "field": "invoice_date",
+      "value": "March 16, 2026",
+      "document": "contractor_invoice.txt",
+      "line": 5,
+      "quote": "Invoice date: March 16, 2026"
+    },
+    {
+      "field": "billed_room",
+      "value": "Kitchen",
+      "document": "contractor_invoice.txt",
+      "line": 6,
+      "quote": "Kitchen: replace burst pipe section with premium fittings, $1,450.00"
+    },
+    {
+      "field": "line_amount",
+      "value": "$1,450.00",
+      "document": "contractor_invoice.txt",
+      "line": 6,
+      "quote": "Kitchen: replace burst pipe section with premium fittings, $1,450.00"
+    },
+    {
+      "field": "billed_room",
+      "value": "Kitchen",
+      "document": "contractor_invoice.txt",
+      "line": 7,
+      "quote": "Kitchen: dry out floor and rebuild sink cabinet, $1,100.00"
+    },
+    {
+      "field": "line_amount",
+      "value": "$1,100.00",
+      "document": "contractor_invoice.txt",
+      "line": 7,
+      "quote": "Kitchen: dry out floor and rebuild sink cabinet, $1,100.00"
+    },
+    {
+      "field": "billed_room",
+      "value": "Hallway",
+      "document": "contractor_invoice.txt",
+      "line": 8,
+      "quote": "Hallway: replace flooring, $900.00"
+    },
+    {
+      "field": "line_amount",
+      "value": "$900.00",
+      "document": "contractor_invoice.txt",
+      "line": 8,
+      "quote": "Hallway: replace flooring, $900.00"
+    },
+    {
+      "field": "billed_room",
+      "value": "Bathroom",
+      "document": "contractor_invoice.txt",
+      "line": 9,
+      "quote": "Bathroom: repaint walls and ceiling, $700.00"
+    },
+    {
+      "field": "line_amount",
+      "value": "$700.00",
+      "document": "contractor_invoice.txt",
+      "line": 9,
+      "quote": "Bathroom: repaint walls and ceiling, $700.00"
+    },
+    {
+      "field": "invoice_total",
+      "value": "$4,650.00",
+      "document": "contractor_invoice.txt",
+      "line": 10,
+      "quote": "Invoice total: $4,650.00"
+    },
+    {
+      "field": "cover_start",
+      "value": "March 15, 2026",
+      "document": "policy_page.txt",
+      "line": 5,
+      "quote": "Cover starts on: March 15, 2026"
+    },
+    {
+      "field": "cover_end",
+      "value": "March 14, 2027",
+      "document": "policy_page.txt",
+      "line": 6,
+      "quote": "Cover ends on: March 14, 2027"
+    }
+  ],
+  "dropped": []
+}

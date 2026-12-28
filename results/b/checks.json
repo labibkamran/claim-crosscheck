@@ -1,0 +1,13 @@
+{
+  "claim": "b",
+  "flags": [],
+  "passed": [
+    "photo_before_loss",
+    "total_mismatch",
+    "scope_mismatch",
+    "invoice_before_approval",
+    "licence_mismatch",
+    "loss_outside_policy"
+  ],
+  "not_checked": []
+}
