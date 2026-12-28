@@ -66,8 +66,11 @@ def test_total_off_by_one_dollar_one_cent_fires():
 
 
 def test_scope_mismatch_fires():
-    extra = Fact(field="billed_room", value="Garage", document=INVOICE, line=9, quote="Garage: x, $1.00")
-    flag = fires([*CLEAN, extra], "scope_mismatch")
+    room = Fact(field="billed_room", value="Garage", document=INVOICE, line=9, quote="Garage: x, $1.00")
+    amount = room.model_copy(update={"field": "line_amount", "value": "$1.00"})
+    facts = [*change(CLEAN, "invoice_total", "$1,601.00"), room, amount]
+    passes(facts, "total_mismatch")
+    flag = fires(facts, "scope_mismatch")
     assert flag.reason == "The invoice bills Garage. The estimate and its signed change orders do not cover it."
     assert flag.sources[1].lines == [9]
 
@@ -115,6 +118,23 @@ def test_missing_fact_is_not_checked():
         "document": "policy_page.txt",
         "problem": "missing",
     }
+
+
+def test_amount_without_its_room_is_not_checked():
+    skipped_rooms = ("Hallway", "Bathroom")
+    facts = [fact for fact in hand_facts("a") if not (fact.field == "billed_room" and fact.value in skipped_rooms)]
+    checks = check("a", facts)
+    skipped = {item.rule: [missing.field for missing in item.missing] for item in checks.not_checked}
+    assert skipped == {"total_mismatch": ["billed_room"], "scope_mismatch": ["billed_room"]}
+    assert not {"total_mismatch", "scope_mismatch"} & set(checks.passed)
+
+
+def test_room_without_its_amount_is_not_checked():
+    facts = [fact for fact in CLEAN if not (fact.field == "line_amount" and fact.line == 7)]
+    checks = check("b", facts)
+    skipped = {item.rule: [missing.field for missing in item.missing] for item in checks.not_checked}
+    assert skipped == {"total_mismatch": ["line_amount"], "scope_mismatch": ["line_amount"]}
+    assert checks.flags == []
 
 
 def test_unreadable_date_is_not_checked():

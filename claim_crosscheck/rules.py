@@ -65,6 +65,19 @@ class Need:
         return fact, value
 
 
+def invoice_lines(need):
+    """Look up the room and amount of every priced invoice line and record a line that lacks one of them."""
+    rooms = need.many("billed_room", INVOICE)
+    amounts = need.many("line_amount", INVOICE)
+    named = {fact.line for fact in rooms}
+    priced = {fact.line for fact in amounts}
+    if rooms and priced - named:
+        need.problem("billed_room", INVOICE, "missing")
+    if amounts and named - priced:
+        need.problem("line_amount", INVOICE, "missing")
+    return rooms, amounts
+
+
 def photo_before_loss(need):
     photo, taken = need.parsed("photo_date", PHOTO, parse_date)
     loss, lost = need.parsed("date_of_loss", CLAIM_FORM, parse_date)
@@ -75,7 +88,7 @@ def photo_before_loss(need):
 
 
 def total_mismatch(need):
-    lines = need.many("line_amount", INVOICE)
+    _, lines = invoice_lines(need)
     total, printed = need.parsed("invoice_total", INVOICE, parse_cents)
     amounts = [parse_cents(fact.value) for fact in lines]
     if None in amounts:
@@ -88,7 +101,7 @@ def total_mismatch(need):
 
 def scope_mismatch(need):
     covered = need.many("covered_room", ESTIMATE)
-    billed = need.many("billed_room", INVOICE)
+    billed, _ = invoice_lines(need)
     if need.problems:
         return None
     rooms = {}
