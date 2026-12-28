@@ -18,11 +18,11 @@
       "quote": "Taken on: 2026-04-07 07:15"
     },
     {
-      "field": "contractor_licence",
+      "field": "contractor_license",
       "value": "SX-771204",
       "document": "repair_estimate.txt",
       "line": 4,
-      "quote": "Contractor licence: SX-771204"
+      "quote": "Contractor license: SX-771204"
     },
     {
       "field": "covered_room",
@@ -46,11 +46,11 @@
       "quote": "Estimate approved on: April 9, 2026"
     },
     {
-      "field": "contractor_licence",
+      "field": "contractor_license",
       "value": "SX 771204",
       "document": "contractor_invoice.txt",
       "line": 4,
-      "quote": "Contractor licence: SX 771204"
+      "quote": "Contractor license: SX 771204"
     },
     {
       "field": "invoice_date",
@@ -92,14 +92,14 @@
       "value": "Hallway",
       "document": "contractor_invoice.txt",
       "line": 8,
-      "quote": "Hallway: replace skirting board, $180.00"
+      "quote": "Hallway: replace baseboard, $180.00"
     },
     {
       "field": "line_amount",
       "value": "$180.00",
       "document": "contractor_invoice.txt",
       "line": 8,
-      "quote": "Hallway: replace skirting board, $180.00"
+      "quote": "Hallway: replace baseboard, $180.00"
     },
     {
       "field": "invoice_total",
@@ -109,18 +109,18 @@
       "quote": "Invoice total: $2,480.00"
     },
     {
-      "field": "cover_start",
+      "field": "coverage_start",
       "value": "January 1, 2026",
       "document": "policy_page.txt",
       "line": 5,
-      "quote": "Cover starts on: January 1, 2026"
+      "quote": "Coverage starts on: January 1, 2026"
     },
     {
-      "field": "cover_end",
+      "field": "coverage_end",
       "value": "December 31, 2026",
       "document": "policy_page.txt",
       "line": 6,
-      "quote": "Cover ends on: December 31, 2026"
+      "quote": "Coverage ends on: December 31, 2026"
     }
   ],
   "dropped": []

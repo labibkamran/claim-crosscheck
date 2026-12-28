@@ -18,11 +18,11 @@
       "quote": "Taken on: 2026-02-03 18:20"
     },
     {
-      "field": "contractor_licence",
+      "field": "contractor_license",
       "value": "SX-305518",
       "document": "repair_estimate.txt",
       "line": 4,
-      "quote": "Contractor licence: SX-305518"
+      "quote": "Contractor license: SX-305518"
     },
     {
       "field": "covered_room",
@@ -39,11 +39,11 @@
       "quote": "Estimate approved on: February 5, 2026"
     },
     {
-      "field": "contractor_licence",
+      "field": "contractor_license",
       "value": "SX-305518",
       "document": "contractor_invoice.txt",
       "line": 4,
-      "quote": "Contractor licence: SX-305518"
+      "quote": "Contractor license: SX-305518"
     },
     {
       "field": "invoice_date",
@@ -88,18 +88,18 @@
       "quote": "Invoice total: $1,600.00"
     },
     {
-      "field": "cover_start",
+      "field": "coverage_start",
       "value": "September 1, 2025",
       "document": "policy_page.txt",
       "line": 5,
-      "quote": "Cover starts on: September 1, 2025"
+      "quote": "Coverage starts on: September 1, 2025"
     },
     {
-      "field": "cover_end",
+      "field": "coverage_end",
       "value": "August 31, 2026",
       "document": "policy_page.txt",
       "line": 6,
-      "quote": "Cover ends on: August 31, 2026"
+      "quote": "Coverage ends on: August 31, 2026"
     }
   ],
   "dropped": []
