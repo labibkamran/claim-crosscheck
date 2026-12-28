@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claim-crosscheck"
+version = "0.1.0"
+description = "Finds contradictions between the documents in an insurance claim file."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["pydantic>=2,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+claim-crosscheck = "claim_crosscheck.cli:main"
+
+[tool.setuptools]
+packages = ["claim_crosscheck"]
+
+[tool.setuptools.package-data]
+claim_crosscheck = ["prompt.txt"]
