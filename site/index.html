@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!-- The review page: loads data.json and shows each flag with the two document lines that disagree. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Claim crosscheck: find what doesn't add up in a claim file</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Crect x='2' y='6' width='12' height='4' fill='%23FFE45C'/%3E%3C/svg%3E">
+<style>
+:root { --desk: #DDE3E6; --paper: #FFFFFF; --ink: #17212B; --muted: #46545F; --mark: #FFE45C; --mark-edge: #8A6D00; --action: #0B5A6B; --miss: #8A3B12; --line: #6B7A85; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 400 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px 40px; }
+h1, h2, h3 { font-weight: 650; line-height: 1.25; margin: 0; }
+h1 { font-size: 28px; }
+h2 { font-size: 20px; margin-bottom: 12px; }
+h3 { font-size: 14px; }
+p { margin: 0; }
+a { color: var(--action); }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+.lede { margin: 8px 0 16px; max-width: 68ch; }
+.score { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 24px; }
+.score div { display: flex; gap: 4px; }
+.score dt::after { content: ":"; }
+.score dd { margin: 0; font-weight: 650; }
+button { font: inherit; color: inherit; min-height: 44px; cursor: pointer; border-radius: 6px; transition: background-color 120ms, color 120ms; }
+.toggle { background: var(--paper); border: 1px solid var(--line); padding: 8px 16px; }
+.toggle[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #FFFFFF; }
+.toggle b { font-weight: 650; margin-right: 8px; }
+.switch, .choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.claim-note { margin: 12px 0 24px; }
+.review { display: grid; gap: 24px; }
+.items { list-style: none; margin: 0 0 24px; padding: 0; }
+.item { display: block; width: 100%; text-align: left; background: none; border: 0; border-left: 4px solid transparent; border-radius: 0 6px 6px 0; padding: 8px 12px; }
+.item:hover .title { text-decoration: underline; }
+.item[aria-current="true"] { background: var(--paper); border-left-color: var(--action); }
+.title { font-weight: 650; }
+.state { color: var(--muted); margin-left: 8px; }
+.miss { color: var(--miss); }
+.plain { margin: 0 0 24px; padding-left: 24px; }
+.reason { margin-bottom: 16px; max-width: 68ch; }
+.choice { margin-bottom: 24px; }
+.docs { display: grid; gap: 16px; }
+.doc { position: relative; max-height: 420px; overflow: auto; background: var(--paper); border-radius: 2px; box-shadow: 0 1px 2px rgb(23 33 43 / .18); font: 400 14px/1.5 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; padding-bottom: 8px; }
+.doc h3 { font-family: system-ui, "Segoe UI", Roboto, sans-serif; padding: 12px 16px 8px; }
+.ln { display: flex; gap: 12px; padding: 0 16px 0 12px; border-left: 4px solid transparent; background: none; color: inherit; }
+mark.ln { background: var(--mark); border-left-color: var(--mark-edge); }
+.no { flex: none; min-width: 2ch; text-align: right; color: var(--muted); user-select: none; }
+.tx { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+details { margin-top: 24px; }
+summary { display: list-item; padding: 10px 0; font-weight: 650; cursor: pointer; color: var(--action); }
+details .docs { margin-top: 12px; }
+.about { margin-top: 40px; max-width: 68ch; }
+footer { margin-top: 24px; color: var(--muted); }
+@media (min-width: 900px) {
+  .wrap { padding: 40px 24px; }
+  .review { grid-template-columns: 320px minmax(0, 1fr); }
+  .review.clean { grid-template-columns: minmax(0, 1fr); }
+  .docs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top">
+    <h1>Claim crosscheck</h1>
+    <a href="https://github.com/labibkamran/claim-crosscheck">Code on GitHub</a>
+  </div>
+  <p class="lede">Find what doesn't add up in a claim file. Every flag shows the two places that disagree, so you can judge for yourself.</p>
+  <dl class="score" id="score" aria-label="Score across all three claims"></dl>
+</header>
+<main>
+  <p id="status"></p>
+  <noscript><p>The saved results didn't load. Reload the page, or <a href="https://github.com/labibkamran/claim-crosscheck/tree/main/results">read them on GitHub</a>.</p></noscript>
+  <div id="app" hidden>
+    <div class="switch" id="claims" role="group" aria-label="Claims"></div>
+    <p class="claim-note" id="claim-note"></p>
+    <div class="review" id="review">
+      <div>
+        <div id="clean" hidden>
+          <h2>No contradictions found.</h2>
+          <p>Checked:</p>
+          <ul class="plain" id="passed"></ul>
+        </div>
+        <h2 id="flags-heading"></h2>
+        <ul class="items" id="flags"></ul>
+        <h2 id="missed-heading">Missed by the tool</h2>
+        <ul class="items" id="missed"></ul>
+        <h2 id="not-checked-heading">Not checked</h2>
+        <ul class="plain" id="not-checked"></ul>
+      </div>
+      <section id="details" aria-labelledby="detail-title">
+        <div aria-live="polite">
+          <h2 id="detail-title" tabindex="-1"></h2>
+          <p class="reason" id="detail-reason"></p>
+        </div>
+        <div class="choice" id="choice">
+          <button type="button" class="toggle" id="confirm" aria-pressed="false">Confirm</button>
+          <button type="button" class="toggle" id="dismiss" aria-pressed="false">Dismiss</button>
+        </div>
+        <p class="miss reason" id="missed-label">Missed by the tool.</p>
+        <div class="docs" id="sources"></div>
+      </section>
+    </div>
+    <details id="all-documents">
+      <summary>Read the five documents</summary>
+      <div class="docs two" id="all-docs"></div>
+    </details>
+  </div>
+  <section class="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">About this demo</h2>
+    <p id="about"></p>
+  </section>
+</main>
+<footer>Built by <a href="https://labibkamran.com">Labib Kamran</a>. <a href="https://github.com/labibkamran/claim-crosscheck">Code on GitHub</a>.</footer>
+</div>
+<script>
+"use strict";
+const RESULTS_URL = "https://github.com/labibkamran/claim-crosscheck/tree/main/results";
+const SHORT = { a: "Burst pipe", b: "Washing machine hose", c: "Heating pipe" };
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const PHONE = window.matchMedia("(max-width: 899px)");
+const choices = new Map();
+const $ = (id) => document.getElementById(id);
+let data, claim, current, entries = [];
+
+function make(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function longDate(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return month ? `${day} ${MONTHS[month - 1]} ${year}` : iso;
+}
+
+function label(name) {
+  const doc = claim.documents.find((item) => item.name === name);
+  return doc ? doc.label : name;
+}
+
+function notCheckedText(item) {
+  const field = item.field.replace(/_/g, " ");
+  const doc = `the ${label(item.document).toLowerCase()}`;
+  if (item.problem === "unreadable") return `${field} on ${doc} cannot be read.`;
+  if (item.problem === "conflicting") return `${field} has two different values on ${doc}.`;
+  return `${field} is missing from ${doc}.`;
+}
+
+function failed() {
+  const status = $("status");
+  const link = make("a", "read them on GitHub");
+  link.href = RESULTS_URL;
+  status.textContent = "The saved results didn't load. Reload the page, or ";
+  status.append(link, ".");
+  $("app").hidden = true;
+}
+
+function renderDocument(doc, marked) {
+  const sheet = make("section", undefined, "doc");
+  sheet.setAttribute("aria-label", doc.label);
+  sheet.tabIndex = 0;
+  sheet.append(make("h3", doc.label));
+  doc.lines.forEach((text, index) => {
+    const row = make(marked.has(index + 1) ? "mark" : "div", undefined, "ln");
+    row.append(make("span", String(index + 1), "no"), make("span", text, "tx"));
+    sheet.append(row);
+  });
+  return sheet;
+}
+
+function renderSources(sources) {
+  const groups = new Map();
+  for (const source of sources) {
+    const lines = groups.get(source.document) || new Set();
+    source.lines.forEach((line) => lines.add(line));
+    groups.set(source.document, lines);
+  }
+  const box = $("sources");
+  box.replaceChildren();
+  box.classList.toggle("two", groups.size > 1);
+  for (const [name, lines] of groups) {
+    const doc = claim.documents.find((item) => item.name === name);
+    if (!doc) continue;
+    const sheet = renderDocument(doc, lines);
+    box.append(sheet);
+    const first = sheet.querySelector("mark");
+    if (first) sheet.scrollTop = first.offsetTop - sheet.querySelector("h3").offsetHeight - 8;
+  }
+}
+
+function refresh() {
+  for (const entry of entries) {
+    const on = current && current.item === entry.item;
+    if (on) entry.button.setAttribute("aria-current", "true");
+    else entry.button.removeAttribute("aria-current");
+    if (entry.kind === "flag") entry.state.textContent = choices.get(key(entry.item)) || "";
+  }
+  if (!current || current.kind !== "flag") return;
+  const choice = choices.get(key(current.item));
+  $("confirm").setAttribute("aria-pressed", String(choice === "Confirmed"));
+  $("dismiss").setAttribute("aria-pressed", String(choice === "Dismissed"));
+}
+
+function key(flag) {
+  return `${claim.claim}:${flag.rule}`;
+}
+
+function select(entry, byVisitor) {
+  current = entry;
+  $("details").hidden = !entry;
+  if (!entry) return;
+  const flag = entry.kind === "flag";
+  $("detail-title").textContent = flag ? data.titles[entry.item.rule] : entry.item.title;
+  $("detail-reason").textContent = flag ? entry.item.reason : entry.item.note;
+  $("choice").hidden = !flag;
+  $("missed-label").hidden = flag;
+  renderSources(entry.item.sources);
+  refresh();
+  if (byVisitor && PHONE.matches) {
+    $("details").scrollIntoView({ block: "start" });
+    $("detail-title").focus({ preventScroll: true });
+  }
+}
+
+function listItems(listId, items, kind) {
+  const list = $(listId);
+  list.replaceChildren();
+  for (const item of items) {
+    const button = make("button", undefined, "item");
+    button.type = "button";
+    const state = make("span", kind === "missed" ? "Missed" : "", kind === "missed" ? "state miss" : "state");
+    button.append(make("span", kind === "flag" ? data.titles[item.rule] : item.title, "title"), state);
+    const entry = { item, kind, button, state };
+    button.addEventListener("click", () => select(entry, true));
+    entries.push(entry);
+    const row = make("li");
+    row.append(button);
+    list.append(row);
+  }
+}
+
+function showClaim(next) {
+  claim = next;
+  entries = [];
+  for (const button of $("claims").children) button.setAttribute("aria-pressed", String(button.dataset.claim === next.claim));
+  $("claim-note").textContent = next.note;
+  const count = next.flags.length;
+  $("flags-heading").textContent = `${count} contradiction${count === 1 ? "" : "s"}`;
+  $("flags-heading").hidden = count === 0;
+  listItems("flags", next.flags, "flag");
+  listItems("missed", next.missed, "missed");
+  $("missed-heading").hidden = next.missed.length === 0;
+  $("clean").hidden = count > 0;
+  $("passed").replaceChildren(...next.passed.map((rule) => make("li", data.titles[rule])));
+  const skipped = [...new Set(next.not_checked.flatMap((item) => item.missing.map(notCheckedText)))];
+  $("not-checked").replaceChildren(...skipped.map((text) => {
+    const row = make("li");
+    row.append(make("span", "Not checked", "miss"), `: ${text}`);
+    return row;
+  }));
+  $("not-checked-heading").hidden = skipped.length === 0;
+  $("review").classList.toggle("clean", entries.length === 0);
+  $("all-documents").open = false;
+  $("all-docs").replaceChildren(...next.documents.map((doc) => renderDocument(doc, new Set())));
+  select(entries[0], false);
+}
+
+function start(loaded) {
+  data = loaded;
+  const score = data.score;
+  const rows = [["Planted problems", score.planted], ["Caught", score.caught], ["Missed", score.missed.length], ["False alarms", score.false_alarms]];
+  $("score").replaceChildren(...rows.map(([name, value]) => {
+    const row = make("div");
+    row.append(make("dt", name), make("dd", String(value)));
+    return row;
+  }));
+  $("about").textContent = `All names, documents and numbers here are invented. An AI model read each document once on ${longDate(data.read_on)}, and plain code compared the facts. The results are saved, so nothing runs while you read. The tool compares dates, totals, rooms, licence numbers and cover. It does not detect edited photos, compare prices with the estimate or compare wording.`;
+  for (const item of data.claims) {
+    const button = make("button", undefined, "toggle");
+    button.type = "button";
+    button.dataset.claim = item.claim;
+    button.append(make("b", item.claim.toUpperCase()), SHORT[item.claim] || item.title);
+    button.addEventListener("click", () => showClaim(item));
+    $("claims").append(button);
+  }
+  for (const [id, word] of [["confirm", "Confirmed"], ["dismiss", "Dismissed"]]) {
+    $(id).addEventListener("click", () => {
+      const name = key(current.item);
+      if (choices.get(name) === word) choices.delete(name);
+      else choices.set(name, word);
+      refresh();
+    });
+  }
+  $("status").hidden = true;
+  $("app").hidden = false;
+  showClaim(data.claims[0]);
+}
+
+$("status").textContent = "Loading the saved results.";
+fetch("data.json")
+  .then((response) => {
+    if (!response.ok) throw new Error(response.statusText);
+    return response.json();
+  })
+  .then(start)
+  .catch(failed);
+</script>
+</body>
+</html>
