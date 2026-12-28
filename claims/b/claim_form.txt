@@ -1,0 +1,11 @@
+SAMPLE DATA - invented for a software demo
+HOMEOWNER CLAIM FORM
+Claim number: SAMPLE-B-001
+Policy number: SAMPLE-POL-1002
+Policyholder: Ravi Ellison
+Property: 3 Thistle Court, Sampleton
+Type of loss: Burst washing machine hose
+Rooms reported damaged: Utility room
+Date of loss: February 3, 2026
+Reported on: February 3, 2026
+What happened: The hose behind the washing machine split and soaked the utility room floor.

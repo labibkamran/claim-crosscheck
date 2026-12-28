@@ -1,0 +1,7 @@
+SAMPLE DATA - invented for a software demo
+HOMEOWNER POLICY PAGE
+Policy number: SAMPLE-POL-1001
+Policyholder: Dana Whitlock
+Cover starts on: March 15, 2026
+Cover ends on: March 14, 2027
+Covered cause: sudden and accidental water damage

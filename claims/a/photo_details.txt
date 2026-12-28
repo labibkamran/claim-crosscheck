@@ -1,0 +1,6 @@
+SAMPLE DATA - invented for a software demo
+PHOTO DETAILS
+File: kitchen_01.jpg
+Taken on: 2026-03-12 08:41
+Camera: Sample Phone 5
+Caption: Water under the kitchen sink

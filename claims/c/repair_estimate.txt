@@ -1,0 +1,10 @@
+SAMPLE DATA - invented for a software demo
+REPAIR ESTIMATE
+Contractor: Placeholder Plumbing
+Contractor licence: SX-771204
+Rooms covered: Kitchen
+Kitchen: replace heating pipe section, $1,300.00
+Kitchen: replaster and paint wall, $1,000.00
+Estimate total: $2,300.00
+Change order 1, signed by Marta Quill on April 10, 2026: add Hallway, $180.00
+Estimate approved on: April 9, 2026

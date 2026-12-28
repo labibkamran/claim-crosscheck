@@ -1,0 +1,6 @@
+SAMPLE DATA - invented for a software demo
+PHOTO DETAILS
+File: utility_01.jpg
+Taken on: 2026-02-03 18:20
+Camera: Sample Phone 5
+Caption: Wet floor behind the washing machine
