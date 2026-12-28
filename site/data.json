@@ -1,0 +1,421 @@
+{
+  "model": "claude-sonnet-5-6",
+  "read_on": "2026-12-29",
+  "score": {
+    "planted": 7,
+    "caught": 6,
+    "missed": [
+      "A7"
+    ],
+    "false_alarms": 0
+  },
+  "titles": {
+    "photo_before_loss": "Photo taken before the damage",
+    "total_mismatch": "Invoice total does not add up",
+    "scope_mismatch": "Rooms billed but not estimated",
+    "invoice_before_approval": "Invoice dated before approval",
+    "licence_mismatch": "Licence numbers differ",
+    "loss_outside_policy": "Damage outside the cover dates"
+  },
+  "claims": [
+    {
+      "claim": "a",
+      "title": "Burst pipe in the kitchen",
+      "note": "Seven problems were planted in this claim.",
+      "documents": [
+        {
+          "name": "claim_form.txt",
+          "label": "Claim form",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "HOMEOWNER CLAIM FORM",
+            "Claim number: SAMPLE-A-001",
+            "Policy number: SAMPLE-POL-1001",
+            "Policyholder: Dana Whitlock",
+            "Property: 14 Larkspur Lane, Sampleton",
+            "Type of loss: Burst pipe",
+            "Rooms reported damaged: Kitchen",
+            "Date of loss: March 14, 2026",
+            "Reported on: March 14, 2026",
+            "What happened: The pipe under the kitchen sink burst and water covered the kitchen floor."
+          ]
+        },
+        {
+          "name": "photo_details.txt",
+          "label": "Photo details",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "PHOTO DETAILS",
+            "File: kitchen_01.jpg",
+            "Taken on: 2026-03-12 08:41",
+            "Camera: Sample Phone 5",
+            "Caption: Water under the kitchen sink"
+          ]
+        },
+        {
+          "name": "repair_estimate.txt",
+          "label": "Repair estimate",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "REPAIR ESTIMATE",
+            "Contractor: Sample Pipe and Repair Co.",
+            "Contractor licence: SX-482917",
+            "Rooms covered: Kitchen",
+            "Kitchen: replace burst pipe section with standard fittings, $1,450.00",
+            "Kitchen: dry out floor and rebuild sink cabinet, $1,100.00",
+            "Estimate total: $2,550.00",
+            "Change orders: none",
+            "Estimate approved on: March 18, 2026"
+          ]
+        },
+        {
+          "name": "contractor_invoice.txt",
+          "label": "Contractor invoice",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "CONTRACTOR INVOICE",
+            "Contractor: Sample Pipe and Repair Co.",
+            "Contractor licence: SX-482977",
+            "Invoice date: March 16, 2026",
+            "Kitchen: replace burst pipe section with premium fittings, $1,450.00",
+            "Kitchen: dry out floor and rebuild sink cabinet, $1,100.00",
+            "Hallway: replace flooring, $900.00",
+            "Bathroom: repaint walls and ceiling, $700.00",
+            "Invoice total: $4,650.00"
+          ]
+        },
+        {
+          "name": "policy_page.txt",
+          "label": "Policy page",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "HOMEOWNER POLICY PAGE",
+            "Policy number: SAMPLE-POL-1001",
+            "Policyholder: Dana Whitlock",
+            "Cover starts on: March 15, 2026",
+            "Cover ends on: March 14, 2027",
+            "Covered cause: sudden and accidental water damage"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "rule": "photo_before_loss",
+          "reason": "The photo is dated 2 days before the damage reported on the claim form.",
+          "sources": [
+            {
+              "document": "photo_details.txt",
+              "lines": [
+                4
+              ]
+            },
+            {
+              "document": "claim_form.txt",
+              "lines": [
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "rule": "total_mismatch",
+          "reason": "The lines add up to $4,150.00, but the total says $4,650.00.",
+          "sources": [
+            {
+              "document": "contractor_invoice.txt",
+              "lines": [
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            {
+              "document": "contractor_invoice.txt",
+              "lines": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "rule": "scope_mismatch",
+          "reason": "The invoice bills Hallway and Bathroom. The estimate and its signed change orders do not cover them.",
+          "sources": [
+            {
+              "document": "repair_estimate.txt",
+              "lines": [
+                5
+              ]
+            },
+            {
+              "document": "contractor_invoice.txt",
+              "lines": [
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "rule": "invoice_before_approval",
+          "reason": "The invoice is dated 2 days before the estimate was approved.",
+          "sources": [
+            {
+              "document": "contractor_invoice.txt",
+              "lines": [
+                5
+              ]
+            },
+            {
+              "document": "repair_estimate.txt",
+              "lines": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "rule": "licence_mismatch",
+          "reason": "The estimate gives SX-482917 and the invoice gives SX-482977.",
+          "sources": [
+            {
+              "document": "repair_estimate.txt",
+              "lines": [
+                4
+              ]
+            },
+            {
+              "document": "contractor_invoice.txt",
+              "lines": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "rule": "loss_outside_policy",
+          "reason": "The damage happened 1 day before cover started.",
+          "sources": [
+            {
+              "document": "policy_page.txt",
+              "lines": [
+                5
+              ]
+            },
+            {
+              "document": "claim_form.txt",
+              "lines": [
+                9
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": [],
+      "not_checked": [],
+      "missed": [
+        {
+          "id": "A7",
+          "title": "Different fittings",
+          "note": "The estimate says standard fittings and the invoice says premium fittings. No rule compares wording.",
+          "sources": [
+            {
+              "document": "repair_estimate.txt",
+              "lines": [
+                6
+              ]
+            },
+            {
+              "document": "contractor_invoice.txt",
+              "lines": [
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "claim": "b",
+      "title": "Split washing machine hose",
+      "note": "Nothing was planted here. All five documents agree.",
+      "documents": [
+        {
+          "name": "claim_form.txt",
+          "label": "Claim form",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "HOMEOWNER CLAIM FORM",
+            "Claim number: SAMPLE-B-001",
+            "Policy number: SAMPLE-POL-1002",
+            "Policyholder: Ravi Ellison",
+            "Property: 3 Thistle Court, Sampleton",
+            "Type of loss: Burst washing machine hose",
+            "Rooms reported damaged: Utility room",
+            "Date of loss: February 3, 2026",
+            "Reported on: February 3, 2026",
+            "What happened: The hose behind the washing machine split and soaked the utility room floor."
+          ]
+        },
+        {
+          "name": "photo_details.txt",
+          "label": "Photo details",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "PHOTO DETAILS",
+            "File: utility_01.jpg",
+            "Taken on: 2026-02-03 18:20",
+            "Camera: Sample Phone 5",
+            "Caption: Wet floor behind the washing machine"
+          ]
+        },
+        {
+          "name": "repair_estimate.txt",
+          "label": "Repair estimate",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "REPAIR ESTIMATE",
+            "Contractor: Demo Home Repairs",
+            "Contractor licence: SX-305518",
+            "Rooms covered: Utility room",
+            "Utility room: replace hose and shut-off valve, $320.00",
+            "Utility room: replace damaged flooring, $1,280.00",
+            "Estimate total: $1,600.00",
+            "Change orders: none",
+            "Estimate approved on: February 5, 2026"
+          ]
+        },
+        {
+          "name": "contractor_invoice.txt",
+          "label": "Contractor invoice",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "CONTRACTOR INVOICE",
+            "Contractor: Demo Home Repairs",
+            "Contractor licence: SX-305518",
+            "Invoice date: February 10, 2026",
+            "Utility room: replace hose and shut-off valve, $320.00",
+            "Utility room: replace damaged flooring, $1,280.00",
+            "Invoice total: $1,600.00"
+          ]
+        },
+        {
+          "name": "policy_page.txt",
+          "label": "Policy page",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "HOMEOWNER POLICY PAGE",
+            "Policy number: SAMPLE-POL-1002",
+            "Policyholder: Ravi Ellison",
+            "Cover starts on: September 1, 2025",
+            "Cover ends on: August 31, 2026",
+            "Covered cause: sudden and accidental water damage"
+          ]
+        }
+      ],
+      "flags": [],
+      "passed": [
+        "photo_before_loss",
+        "total_mismatch",
+        "scope_mismatch",
+        "invoice_before_approval",
+        "licence_mismatch",
+        "loss_outside_policy"
+      ],
+      "not_checked": [],
+      "missed": []
+    },
+    {
+      "claim": "c",
+      "title": "Burst heating pipe",
+      "note": "This one looks odd but is fine. The invoice adds a hallway, and a signed change order covers it.",
+      "documents": [
+        {
+          "name": "claim_form.txt",
+          "label": "Claim form",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "HOMEOWNER CLAIM FORM",
+            "Claim number: SAMPLE-C-001",
+            "Policy number: SAMPLE-POL-1003",
+            "Policyholder: Marta Quill",
+            "Property: 27 Fernbank Road, Sampleton",
+            "Type of loss: Burst heating pipe",
+            "Rooms reported damaged: Kitchen",
+            "Date of loss: April 7, 2026",
+            "Reported on: April 8, 2026",
+            "What happened: A heating pipe in the kitchen wall burst overnight."
+          ]
+        },
+        {
+          "name": "photo_details.txt",
+          "label": "Photo details",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "PHOTO DETAILS",
+            "File: kitchen_wall_01.jpg",
+            "Taken on: 2026-04-07 07:15",
+            "Camera: Sample Phone 5",
+            "Caption: Wet kitchen wall and hallway skirting"
+          ]
+        },
+        {
+          "name": "repair_estimate.txt",
+          "label": "Repair estimate",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "REPAIR ESTIMATE",
+            "Contractor: Placeholder Plumbing",
+            "Contractor licence: SX-771204",
+            "Rooms covered: Kitchen",
+            "Kitchen: replace heating pipe section, $1,300.00",
+            "Kitchen: replaster and paint wall, $1,000.00",
+            "Estimate total: $2,300.00",
+            "Change order 1, signed by Marta Quill on April 10, 2026: add Hallway, $180.00",
+            "Estimate approved on: April 9, 2026"
+          ]
+        },
+        {
+          "name": "contractor_invoice.txt",
+          "label": "Contractor invoice",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "CONTRACTOR INVOICE",
+            "Contractor: Placeholder Plumbing",
+            "Contractor licence: SX 771204",
+            "Invoice date: 14 April 2026",
+            "Kitchen: replace heating pipe section, $1,300.00",
+            "Kitchen: replaster and paint wall, $1,000.00",
+            "Hallway: replace skirting board, $180.00",
+            "Invoice total: $2,480.00"
+          ]
+        },
+        {
+          "name": "policy_page.txt",
+          "label": "Policy page",
+          "lines": [
+            "SAMPLE DATA - invented for a software demo",
+            "HOMEOWNER POLICY PAGE",
+            "Policy number: SAMPLE-POL-1003",
+            "Policyholder: Marta Quill",
+            "Cover starts on: January 1, 2026",
+            "Cover ends on: December 31, 2026",
+            "Covered cause: sudden and accidental water damage"
+          ]
+        }
+      ],
+      "flags": [],
+      "passed": [
+        "photo_before_loss",
+        "total_mismatch",
+        "scope_mismatch",
+        "invoice_before_approval",
+        "licence_mismatch",
+        "loss_outside_policy"
+      ],
+      "not_checked": [],
+      "missed": []
+    }
+  ]
+}
