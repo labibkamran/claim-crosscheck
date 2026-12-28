@@ -19,6 +19,7 @@ Claims B and C have nothing planted and raised no flags. Claim C looks odd on pu
 ## What it misses
 
 - **A7, different fittings.** The estimate says "standard fittings" and the invoice says "premium fittings". No rule compares wording, so this is listed on the page as missed.
+- If the model skips a whole invoice line, the room rule cannot see it. The invoice total then stops adding up, so the gap shows there.
 - It does not detect edited photos, read PDFs or images, or compare prices between the estimate and the invoice.
 - It never decides anything about a claim. It points to a mismatch and the adjuster decides.
 
@@ -27,7 +28,7 @@ Claims B and C have nothing planted and raised no flags. Claim C looks odd on pu
 1. The model reads one document at a time and returns facts, each with its line number and the full text of that line.
 2. Code drops any fact whose quote is not on its line, or whose value is not in its quote.
 3. Six plain-code rules compare the facts: photo date, invoice total, rooms, invoice date, licence number and cover dates.
-4. A rule that lacks a fact says "not checked" instead of passing, so a document that hides facts cannot clear a claim.
+4. A rule that lacks a fact says "not checked" instead of passing. Every priced invoice line needs both a room and an amount, or the room and total rules are not checked.
 5. Results are saved as JSON, and the page only reads them, so nothing calls the model while you read.
 
 ## How to run it
