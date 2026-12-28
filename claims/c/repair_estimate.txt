@@ -1,7 +1,7 @@
 SAMPLE DATA - invented for a software demo
 REPAIR ESTIMATE
 Contractor: Placeholder Plumbing
-Contractor licence: SX-771204
+Contractor license: SX-771204
 Rooms covered: Kitchen
 Kitchen: replace heating pipe section, $1,300.00
 Kitchen: replaster and paint wall, $1,000.00

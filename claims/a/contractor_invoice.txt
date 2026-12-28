@@ -1,7 +1,7 @@
 SAMPLE DATA - invented for a software demo
 CONTRACTOR INVOICE
 Contractor: Sample Pipe and Repair Co.
-Contractor licence: SX-482977
+Contractor license: SX-482977
 Invoice date: March 16, 2026
 Kitchen: replace burst pipe section with premium fittings, $1,450.00
 Kitchen: dry out floor and rebuild sink cabinet, $1,100.00

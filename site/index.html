@@ -139,7 +139,7 @@ function make(tag, text, className) {
 
 function longDate(iso) {
   const [year, month, day] = iso.split("-").map(Number);
-  return month ? `${day} ${MONTHS[month - 1]} ${year}` : iso;
+  return month ? `${MONTHS[month - 1]} ${day}, ${year}` : iso;
 }
 
 function label(name) {
@@ -283,7 +283,7 @@ function start(loaded) {
     row.append(make("dt", name), make("dd", String(value)));
     return row;
   }));
-  $("about").textContent = `All names, documents and numbers here are invented. An AI model read each document once on ${longDate(data.read_on)}, and plain code compared the facts. The results are saved, so nothing runs while you read. The tool compares dates, totals, rooms, licence numbers and cover. It does not detect edited photos, compare prices with the estimate or compare wording.`;
+  $("about").textContent = `All names, documents and numbers here are invented. An AI model read each document once on ${longDate(data.read_on)}, and plain code compared the facts. The results are saved, so nothing runs while you read. The tool compares dates, totals, rooms, license numbers and coverage. It does not detect edited photos, compare prices with the estimate or compare wording.`;
   for (const item of data.claims) {
     const button = make("button", undefined, "toggle");
     button.type = "button";

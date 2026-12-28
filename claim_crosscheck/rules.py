@@ -3,7 +3,7 @@
 from claim_crosscheck.models import ChecksFile, Flag, MissingField, NotChecked, Source
 from claim_crosscheck.values import (
     days,
-    licence_key,
+    license_key,
     money,
     names,
     parse_cents,
@@ -22,8 +22,8 @@ TITLES = {
     "total_mismatch": "Invoice total does not add up",
     "scope_mismatch": "Rooms billed but not estimated",
     "invoice_before_approval": "Invoice dated before approval",
-    "licence_mismatch": "Licence numbers differ",
-    "loss_outside_policy": "Damage outside the cover dates",
+    "license_mismatch": "License numbers differ",
+    "loss_outside_policy": "Damage outside the coverage dates",
 }
 
 def source(facts):
@@ -125,25 +125,25 @@ def invoice_before_approval(need):
     return f"The invoice is dated {gap} before the estimate was approved.", [invoice], [approval]
 
 
-def licence_mismatch(need):
-    estimate = need.one("contractor_licence", ESTIMATE)
-    invoice = need.one("contractor_licence", INVOICE)
-    if need.problems or licence_key(estimate.value) == licence_key(invoice.value):
+def license_mismatch(need):
+    estimate = need.one("contractor_license", ESTIMATE)
+    invoice = need.one("contractor_license", INVOICE)
+    if need.problems or license_key(estimate.value) == license_key(invoice.value):
         return None
     reason = f"The estimate gives {estimate.value.strip()} and the invoice gives {invoice.value.strip()}."
     return reason, [estimate], [invoice]
 
 
 def loss_outside_policy(need):
-    start, starts_on = need.parsed("cover_start", POLICY, parse_date)
-    end, ends_on = need.parsed("cover_end", POLICY, parse_date)
+    start, starts_on = need.parsed("coverage_start", POLICY, parse_date)
+    end, ends_on = need.parsed("coverage_end", POLICY, parse_date)
     loss, lost = need.parsed("date_of_loss", CLAIM_FORM, parse_date)
     if need.problems:
         return None
     if lost < starts_on:
-        return f"The damage happened {days((starts_on - lost).days)} before cover started.", [start], [loss]
+        return f"The damage happened {days((starts_on - lost).days)} before coverage started.", [start], [loss]
     if lost > ends_on:
-        return f"The damage happened {days((lost - ends_on).days)} after cover ended.", [end], [loss]
+        return f"The damage happened {days((lost - ends_on).days)} after coverage ended.", [end], [loss]
     return None
 
 
@@ -152,7 +152,7 @@ RULES = [
     total_mismatch,
     scope_mismatch,
     invoice_before_approval,
-    licence_mismatch,
+    license_mismatch,
     loss_outside_policy,
 ]
 

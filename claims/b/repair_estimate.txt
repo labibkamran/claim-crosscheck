@@ -1,7 +1,7 @@
 SAMPLE DATA - invented for a software demo
 REPAIR ESTIMATE
 Contractor: Demo Home Repairs
-Contractor licence: SX-305518
+Contractor license: SX-305518
 Rooms covered: Utility room
 Utility room: replace hose and shut-off valve, $320.00
 Utility room: replace damaged flooring, $1,280.00

@@ -1,7 +1,7 @@
 SAMPLE DATA - invented for a software demo
 REPAIR ESTIMATE
 Contractor: Sample Pipe and Repair Co.
-Contractor licence: SX-482917
+Contractor license: SX-482917
 Rooms covered: Kitchen
 Kitchen: replace burst pipe section with standard fittings, $1,450.00
 Kitchen: dry out floor and rebuild sink cabinet, $1,100.00

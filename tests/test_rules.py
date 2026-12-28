@@ -35,7 +35,7 @@ def passes(facts, rule):
         "total_mismatch",
         "scope_mismatch",
         "invoice_before_approval",
-        "licence_mismatch",
+        "license_mismatch",
         "loss_outside_policy",
     ],
 )
@@ -84,37 +84,37 @@ def test_invoice_before_approval_fires():
     assert flag.reason == "The invoice is dated 1 day before the estimate was approved."
 
 
-def test_licence_mismatch_fires():
-    flag = fires(change(CLEAN, "contractor_licence", "SX-305519", INVOICE), "licence_mismatch")
+def test_license_mismatch_fires():
+    flag = fires(change(CLEAN, "contractor_license", "SX-305519", INVOICE), "license_mismatch")
     assert flag.reason == "The estimate gives SX-305518 and the invoice gives SX-305519."
 
 
-def test_licence_ignores_spaces_dashes_and_case():
-    passes(change(CLEAN, "contractor_licence", "sx 305518", INVOICE), "licence_mismatch")
+def test_license_ignores_spaces_dashes_and_case():
+    passes(change(CLEAN, "contractor_license", "sx 305518", INVOICE), "license_mismatch")
 
 
-def test_loss_before_cover_fires():
+def test_loss_before_coverage_fires():
     flag = fires(change(CLEAN, "date_of_loss", "August 29, 2025"), "loss_outside_policy")
-    assert flag.reason == "The damage happened 3 days before cover started."
+    assert flag.reason == "The damage happened 3 days before coverage started."
     assert flag.sources[0].lines == [5]
 
 
-def test_loss_after_cover_fires():
+def test_loss_after_coverage_fires():
     flag = fires(change(CLEAN, "date_of_loss", "September 1, 2026"), "loss_outside_policy")
-    assert flag.reason == "The damage happened 1 day after cover ended."
+    assert flag.reason == "The damage happened 1 day after coverage ended."
     assert flag.sources[0].lines == [6]
 
 
 @pytest.mark.parametrize("day", ["September 1, 2025", "August 31, 2026"])
-def test_loss_on_first_or_last_day_of_cover_does_not_fire(day):
+def test_loss_on_first_or_last_day_of_coverage_does_not_fire(day):
     passes(change(CLEAN, "date_of_loss", day), "loss_outside_policy")
 
 
 def test_missing_fact_is_not_checked():
-    _, passed, skipped = result(without(CLEAN, "cover_start"), "loss_outside_policy")
+    _, passed, skipped = result(without(CLEAN, "coverage_start"), "loss_outside_policy")
     assert not passed
     assert skipped[0].missing[0].model_dump() == {
-        "field": "cover_start",
+        "field": "coverage_start",
         "document": "policy_page.txt",
         "problem": "missing",
     }
@@ -144,7 +144,7 @@ def test_unreadable_date_is_not_checked():
 
 
 def test_two_different_values_are_not_checked():
-    other = Fact(field="cover_end", value="May 1, 2026", document="policy_page.txt", line=7, quote="May 1, 2026")
+    other = Fact(field="coverage_end", value="May 1, 2026", document="policy_page.txt", line=7, quote="May 1, 2026")
     _, passed, skipped = result([*CLEAN, other], "loss_outside_policy")
     assert not passed
     assert skipped[0].missing[0].problem == "conflicting"
